@@ -1,0 +1,11 @@
+[tool.ruff]
+line-length = 110
+target-version = "py39"
+extend-exclude = ["runs", "data/shakespeare_char"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP"]
+ignore = ["E741"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["core", "models"]
