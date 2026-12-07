@@ -1,0 +1,16 @@
+# bigram | best step 1500 | val loss 2.4959
+# prompt='\n' temperature=1.0 top_k=None top_p=None seed=0
+
+
+Au I heme eald Clloimeabs bind mechithisur ig wen.
+n;
+Ag's,
+Swant
+Nurninoure f t ste ithunghe You l tou wim thethesan bur sth t r therean oile, ans f we in, w ave Nakn tathtll d amarid ld
+
+
+
+Wail be wn vet I'eeck y y mofowevende do omef beld t toowan, s t be eed lle, f he Se hourom m m'schis bif ou meansol d ecaneld thithal felde bus theis, bllmis whey y maina-sthaippewomy hil KI teen.
+TI pleces ot on coupow--
+S:
+Weriescr STha; tr w on indyour al adyorlf s ge grein m t imave go od thang bef thar

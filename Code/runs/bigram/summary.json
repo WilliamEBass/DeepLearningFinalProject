@@ -1,0 +1,14 @@
+{
+  "run_name": "bigram",
+  "model": "bigram",
+  "params": 4225,
+  "best_step": 1500,
+  "last_step": 3000,
+  "best_val_loss": 2.4958806900363415,
+  "best_val_bpc": 3.600794694165954,
+  "best_val_ppl": 12.132413710801575,
+  "train_loss_at_best": 2.452314257621765,
+  "gap_at_best": 0.04356643241457636,
+  "wall_time_s": 4.8,
+  "device": "cuda"
+}

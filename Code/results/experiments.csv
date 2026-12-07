@@ -1,0 +1,3 @@
+date,run_name,model,params,best_step,val_loss,train_loss,gap,overrides,notes
+2026-12-07 00:04,bigram,bigram,4225,1500,2.4959,2.4523,0.0436,notes=baseline,baseline
+2026-12-07 00:12,gpt,gpt,10770816,1500,1.4381,1.1244,0.3137,notes=first full GPT run,first full GPT run
