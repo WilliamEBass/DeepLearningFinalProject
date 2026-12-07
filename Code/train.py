@@ -47,6 +47,7 @@ def main() -> None:
         torch.backends.cuda.matmul.allow_tf32 = True
         torch.backends.cudnn.allow_tf32 = True
 
+    # Each split is a 1-D tensor of character ids kept on the device; batches are gathered from it
     tokenizer = load_tokenizer(cfg["dataset"])
     train_data = load_split("train", cfg["dataset"]).to(device)
     val_data = load_split("val", cfg["dataset"]).to(device)
@@ -71,6 +72,8 @@ def main() -> None:
         writer = csv.DictWriter(log_file, fieldnames=LOG_FIELDS)
         writer.writeheader()
 
+        # Every eval_interval steps: score the train subset and full val split, log, keep the best
+        # checkpoint. Every step: one AdamW update on a fresh random batch.
         for step in range(cfg["max_iters"] + 1):
             last_step = step
             lr = lr_at(step, cfg)
@@ -108,6 +111,7 @@ def main() -> None:
             if step == cfg["max_iters"]:
                 break
 
+            # x, y: (B, T) ids, y shifted one ahead -> logits (B, T, vocab) -> mean cross-entropy
             x, y = get_batch(train_data, cfg["block_size"], cfg["batch_size"], batch_gen, device)
             with autocast:
                 _, loss = model(x, y)
@@ -122,6 +126,7 @@ def main() -> None:
 
     wall = time.time() - t0
 
+    # The summary and samples describe the best checkpoint, not the final weights
     best_model, _ = load_checkpoint(run_dir / "best.pt", device)
     summary = {
         "run_name": cfg["run_name"], "model": cfg["model"], "params": n_params,
@@ -133,11 +138,13 @@ def main() -> None:
     }
     (run_dir / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
-    text = sample_text(best_model, tokenizer, cfg["sample_prompt"], cfg["sample_tokens"],
-                       cfg["sample_temperature"], cfg["sample_top_k"], cfg["sample_seed"], device)
+    text = sample_text(best_model, tokenizer, prompt=cfg["sample_prompt"],
+                       max_new_tokens=cfg["sample_tokens"],
+                       temperature=cfg["sample_temperature"], top_k=cfg["sample_top_k"],
+                       top_p=cfg["sample_top_p"], seed=cfg["sample_seed"], device=device)
     header = (f"# {cfg['run_name']} | best step {best_step} | val loss {best_val:.4f}\n"
               f"# prompt={cfg['sample_prompt']!r} temperature={cfg['sample_temperature']} "
-              f"top_k={cfg['sample_top_k']} seed={cfg['sample_seed']}\n\n")
+              f"top_k={cfg['sample_top_k']} top_p={cfg['sample_top_p']} seed={cfg['sample_seed']}\n\n")
     (run_dir / "samples.txt").write_text(header + text, encoding="utf-8")
 
     print(f"\nBest val loss {best_val:.4f} (bpc {best_val / math.log(2):.3f}) at step {best_step}. "

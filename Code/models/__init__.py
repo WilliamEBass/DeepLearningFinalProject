@@ -1,22 +1,31 @@
 from __future__ import annotations
 
+import inspect
 from pathlib import Path
 
 import torch
 
 from .bigram import BigramLM
+from .gpt import GPT
 
 MODEL_REGISTRY = {
     "bigram": BigramLM,
+    "gpt": GPT,
 }
 
 
 def build_model(cfg: dict, vocab_size: int) -> torch.nn.Module:
-    """Return the model named by cfg['model'], built with vocab_size and cfg['model_args']."""
+    """Return the model named by cfg['model']; constructors that take block_size get cfg['block_size']."""
     name = cfg["model"]
     if name not in MODEL_REGISTRY:
         raise ValueError(f"Unknown model {name!r}. Available: {sorted(MODEL_REGISTRY)}")
-    return MODEL_REGISTRY[name](vocab_size=vocab_size, **cfg.get("model_args", {}))
+    cls = MODEL_REGISTRY[name]
+    kwargs = dict(cfg.get("model_args", {}))
+    if "block_size" in inspect.signature(cls).parameters:
+        if "block_size" in kwargs:
+            raise ValueError("Set block_size at the top level of the config, not in model_args")
+        kwargs["block_size"] = cfg["block_size"]
+    return cls(vocab_size=vocab_size, **kwargs)
 
 
 def count_parameters(model: torch.nn.Module) -> int:

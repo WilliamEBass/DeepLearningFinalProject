@@ -37,6 +37,7 @@ DEFAULTS: dict = {
     "sample_tokens": 500,
     "sample_temperature": 1.0,
     "sample_top_k": None,
+    "sample_top_p": None,
     "sample_seed": 0,
 }
 
