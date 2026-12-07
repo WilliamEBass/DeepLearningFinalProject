@@ -6,6 +6,7 @@ from pathlib import Path
 
 DEFAULTS: dict = {
     "run_name": None,
+    "notes": "",
     "dataset": "shakespeare_char",
     "model": None,
     "model_args": {},

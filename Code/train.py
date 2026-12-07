@@ -6,6 +6,7 @@ import json
 import math
 import shutil
 import time
+from datetime import datetime
 
 import torch
 
@@ -17,6 +18,7 @@ from core.utils import autocast_context, configure_optimizer, lr_at, resolve_dev
 from models import build_model, count_parameters, load_checkpoint
 
 RUNS_DIR = PROJECT_ROOT / "runs"
+RESULTS_CSV = PROJECT_ROOT / "results" / "experiments.csv"
 LOG_FIELDS = ["step", "lr", "train_loss", "val_loss", "val_bpc", "val_ppl", "gap", "tokens_seen", "elapsed_s"]
 
 
@@ -137,6 +139,18 @@ def main() -> None:
         "wall_time_s": round(wall, 1), "device": str(device),
     }
     (run_dir / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+
+    # One row per run in results/experiments.csv, so every run (good or bad) stays on record
+    RESULTS_CSV.parent.mkdir(exist_ok=True)
+    new_file = not RESULTS_CSV.exists()
+    with open(RESULTS_CSV, "a", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        if new_file:
+            w.writerow(["date", "run_name", "model", "params", "best_step", "val_loss", "train_loss",
+                        "gap", "overrides", "notes"])
+        w.writerow([datetime.now().strftime("%Y-%m-%d %H:%M"), cfg["run_name"], cfg["model"], n_params,
+                    best_step, f"{best_val:.4f}", f"{train_at_best:.4f}", f"{best_val - train_at_best:.4f}",
+                    " ".join(args.set), cfg["notes"]])
 
     text = sample_text(best_model, tokenizer, prompt=cfg["sample_prompt"],
                        max_new_tokens=cfg["sample_tokens"],

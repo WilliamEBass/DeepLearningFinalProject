@@ -1,6 +1,5 @@
 __pycache__/
 *.pyc
-runs/
+.ruff_cache/
 data/shakespeare_char/
-*.png
-!figures/*.png
+*.pt

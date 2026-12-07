@@ -1,0 +1,37 @@
+CHANGELOG
+Newest at the bottom. Add an entry whenever something changes or a run teaches
+something.
+
+2026-12-03  Phase 1
+  - Data prep with an 80/10/10 contiguous split (proposal had 90/10 with no
+    test set; grader asked for a held-out test set). Test split locked in code.
+  - Shared training loop: logs train + val loss, keeps best checkpoint.
+  - Bigram baseline: best val 2.4959 at step 1500 (count-based reference
+    2.4953, so the pipeline checks out). Val creeps up ~0.001 after step 1500.
+  - Plot: end-of-line labels collided with the "best val" note, removed them.
+
+2026-12-05  Cleanup
+  - README.md -> README.txt, stripped most comments, added ruff linting.
+  - No behaviour change; bigram rerun gave the same 2.4959.
+
+2026-12-06  Phase 2
+  - GPT model (6 layers, 6 heads, d=384, 10.77M params), learned /
+    sinusoidal / no position encoding, attention map export.
+  - model_checks.py. First version treated the bigram's context_length (1)
+    as a hard input limit, which made its checks meaningless; fixed.
+  - Added top-p sampling. Bug: kept one extra token when the top tokens
+    summed to exactly p. Fixed (>= instead of >).
+  - block_size now set once in the config and passed to the model.
+  - CPU test runs only so far:
+      gpt_cpu_smoke: full-size GPT, 40 steps, val 4.30 -> 2.64
+      gpt_tiny_cpu: 4 layers, d=128, ctx 128, no dropout, 2000 steps,
+                    val 1.599 (gap 0.135 and growing)
+  - Next: full GPT run on the 4070.
+
+2026-12-06  Tracking
+  - train.py now appends every run to results/experiments.csv. Use
+    --set notes="..." to say why a run was done.
+  - .gitignore now only skips checkpoints and generated data, so logs,
+    summaries, samples and plots are kept.
+  - Data prep, sanity checks and model checks all pass on the RTX 3070
+    Laptop GPU, including the bf16 check that couldn't run on CPU.

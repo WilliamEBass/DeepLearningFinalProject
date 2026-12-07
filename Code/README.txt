@@ -34,6 +34,11 @@ RUN (from the Code folder)
   Each run writes runs/<run_name>/: config.json, log.csv, best.pt,
   summary.json, samples.txt. Settings and defaults are in core/config.py.
 
+  Every run also adds a row to results/experiments.csv. Say why you ran it:
+    python train.py --config configs/gpt.json --set run_name=gpt_nodrop \
+        model_args.dropout=0.0 notes="does dropout matter?"
+  Write what changed and what you learned in CHANGELOG.txt.
+
 
 DATA FLOW
   input.txt --prepare.py--> train/val/test.bin   uint16 ids, contiguous
