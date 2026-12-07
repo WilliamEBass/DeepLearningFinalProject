@@ -1,0 +1,42 @@
+# gpt_2k_seed2 | best step 1750 | val loss 1.4252
+# prompt='\n' temperature=1.0 top_k=None top_p=None seed=0
+
+
+Put your head, and in God's brother!
+But what senate of England thus?
+
+CLARENCE:
+Ha! is the king like? Who's methinks but stopp'd there?
+Look upon the very great death of breath,
+The dull canst ten of some colour years;
+For and less hear me not low your kingdoms,
+If, for by his foot death my birth-hearts,
+So even to be that false business I be,
+As which may make no pale my silence,
+Turn like behold on a parl-body's ghost;
+Set doth not the blest face o' flingers' thy life
+And give not me a friend the electer's-place,
+Did fear these report trial tears of a mother
+To shame a man hath spited on't.
+
+First Conspirator:
+Fear with majesty, what will you do:
+Look you, let us with you, your commission.
+
+Third Citizen:
+What seal yours of the rude peer hatred?
+
+MENENIUS:
+Commend me to the king to the crIes:
+But if he hath not, but not my lord, they will
+to't his love heart.
+
+MENENIUS:
+I do pray you,--
+
+COMINIUS:
+That's good most good:
+Offence! what that I shall not hear.
+
+MENENIUS:
+Now, why tribun

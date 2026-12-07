@@ -85,6 +85,8 @@ def main() -> None:
     if ctx == 1:
         print("Skipping the overfit test: a bigram cannot memorise a sequence.")
         return
+    if args.overfit_steps <= 0:
+        return
 
     # A model with no dropout should memorise one small batch almost perfectly
     overfit_cfg = copy.deepcopy(cfg)

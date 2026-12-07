@@ -1,0 +1,14 @@
+{
+  "run_name": "gpt_pos_sin",
+  "model": "gpt",
+  "params": 10672512,
+  "best_step": 2000,
+  "last_step": 2000,
+  "best_val_loss": 1.4934953070094734,
+  "best_val_bpc": 2.1546582730135073,
+  "best_val_ppl": 4.45263166605748,
+  "train_loss_at_best": 1.3019748032093048,
+  "gap_at_best": 0.1915205038001686,
+  "wall_time_s": 178.4,
+  "device": "cuda"
+}

@@ -1,0 +1,14 @@
+{
+  "run_name": "gpt_overfit",
+  "model": "gpt",
+  "params": 10770816,
+  "best_step": 1500,
+  "last_step": 5000,
+  "best_val_loss": 1.4380796468371835,
+  "best_val_bpc": 2.0747103748953566,
+  "best_val_ppl": 4.212598367904536,
+  "train_loss_at_best": 1.1243927627801895,
+  "gap_at_best": 0.31368688405699396,
+  "wall_time_s": 447.1,
+  "device": "cuda"
+}

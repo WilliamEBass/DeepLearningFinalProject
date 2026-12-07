@@ -1,0 +1,14 @@
+{
+  "run_name": "lstm_1k",
+  "model": "lstm",
+  "params": 10740785,
+  "best_step": 1000,
+  "last_step": 1000,
+  "best_val_loss": 1.395932875757064,
+  "best_val_bpc": 2.0139054372685856,
+  "best_val_ppl": 4.038740458870261,
+  "train_loss_at_best": 1.1296006888151169,
+  "gap_at_best": 0.26633218694194705,
+  "wall_time_s": 122.5,
+  "device": "cuda"
+}

@@ -1,0 +1,14 @@
+{
+  "run_name": "gpt_L2",
+  "model": "gpt",
+  "params": 3672960,
+  "best_step": 2000,
+  "last_step": 2000,
+  "best_val_loss": 1.4789849989115256,
+  "best_val_bpc": 2.133724323478827,
+  "best_val_ppl": 4.388489098371691,
+  "train_loss_at_best": 1.2352804094552994,
+  "gap_at_best": 0.2437045894562262,
+  "wall_time_s": 62.1,
+  "device": "cuda"
+}

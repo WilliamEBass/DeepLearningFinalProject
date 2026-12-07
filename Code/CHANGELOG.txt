@@ -35,3 +35,44 @@ something.
     summaries, samples and plots are kept.
   - Data prep, sanity checks and model checks all pass on the RTX 3070
     Laptop GPU, including the bf16 check that couldn't run on CPU.
+
+2026-12-07  First full GPT run (RTX 3070 Laptop, 7.3 min)
+  - Bigram on the GPU: 2.4959 at step 1500, same as on CPU.
+  - GPT best val 1.4381 at step 1500. After that it overfits hard: train
+    0.50, val 1.80, gap 1.30 at step 5000 (~92 passes over the train text).
+  - Best step came while the LR was still high (cosine over 5000 steps).
+
+2026-12-07  gpt_2k: max_iters 2000 so the LR finishes decaying near the best
+            step
+  - Best val 1.4256 at step 1750 (was 1.4381). Small gain; val is flat from
+    1500 to 2000, gap 0.36 at the best step.
+
+2026-12-07  Phase 3: LSTM baseline
+  - 2-layer LSTM, 880 hidden units, 10.74M params (GPT: 10.77M), per the
+    proposal's "2-layer LSTM with a similar parameter count".
+  - Same config as the first GPT run (5000 steps, lr 1e-3) so the two
+    curves are directly comparable. Hidden state reset every window.
+  - Runs in float32: cuDNN LSTM under bf16 autocast is not reliable.
+  - CPU checks: all model checks pass; small LSTM (256 units, 1500 steps)
+    reaches val 1.53, so it learns.
+  - Fixed model_checks.py crashing with --overfit-steps 0.
+
+2026-12-07  LSTM baseline run (RTX 3070 Laptop, 19.5 min)
+  - Best val 1.4102 at step 750: slightly better than the GPT (1.4381, or
+    1.4256 for gpt_2k). Not what I expected.
+  - Overfits faster and harder: train 0.15, val 2.38, gap 2.24 at step
+    5000 (GPT: gap 1.30). Best step came while the LR was still near peak,
+    so the comparison is not fair yet: the GPT got a shorter schedule
+    (gpt_2k) and the LSTM did not.
+
+2026-12-07  Phase 4 setup
+  - run_ablations.py: one-change-at-a-time GPT ablations on top of gpt_2k
+    (depth, heads, context, position encoding, dropout, second seed),
+    plus lstm_1k (fair schedule for the LSTM) and gpt_overfit (keeps the
+    final weights).
+  - Context ablations scale batch size so chars per step stay at 16,384.
+  - train.py: save_last option writes last.pt.
+  - analysis/plot_val.py overlays val curves; analysis/memorization.py
+    measures how much generated text is copied from the train text.
+  - Tested only on CPU with tiny settings (4 steps per run).
+

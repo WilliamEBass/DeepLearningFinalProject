@@ -1,0 +1,43 @@
+# gpt_overfit | best step 1500 | val loss 1.4381
+# prompt='\n' temperature=1.0 top_k=None top_p=None seed=0
+
+
+A grave no general in God's breast.
+
+BONA:
+Forbear not, for my lord:
+An old father shall be not I loved with me.
+I am such to three-presenting tale fear
+For what I come to take my grief and be ill.
+
+GLOUCESTER:
+Thy father, cannot see you blows too, not yourself.
+Were from me, or plague's living souls, as I do constable,
+By sovereign boy, she mamberlains may.
+
+KING HENRY VI:
+If you pouse you had for thy pains--
+But ever consent; true on me, I'll field all:
+You great may in virginage, and be so lewisewell.
+
+WARWICK:
+But, but you thy lord, I did; though no fear me:
+Proud I am brief you sometoo; let me them demand.
+
+CLARENCE:
+Peace, my lord! sent these slacesses, deb your prove,
+Your known shall pardone it will.
+
+WARWICK:
+Am I, or so? Come, let him must be.
+
+Messenger:
+Or, God, and Northumberland, he will shortly stood!
+Or now, Rivers, Baltham Bennow,
+My lord, by Edward, and Lady Bolingbroke,
+
+WARWICK:
+Madam, I prey, it is well feels in the tarrow of day.
+
+CLIFFORD:
+Right, God of Glouceste

@@ -1,0 +1,14 @@
+{
+  "run_name": "gpt_2k_seed2",
+  "model": "gpt",
+  "params": 10770816,
+  "best_step": 1750,
+  "last_step": 2000,
+  "best_val_loss": 1.4252307718584067,
+  "best_val_bpc": 2.056173366682473,
+  "best_val_ppl": 4.1588174700606,
+  "train_loss_at_best": 1.067693367600441,
+  "gap_at_best": 0.35753740425796576,
+  "wall_time_s": 179.7,
+  "device": "cuda"
+}

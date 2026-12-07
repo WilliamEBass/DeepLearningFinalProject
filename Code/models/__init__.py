@@ -7,10 +7,12 @@ import torch
 
 from .bigram import BigramLM
 from .gpt import GPT
+from .lstm import CharLSTM
 
 MODEL_REGISTRY = {
     "bigram": BigramLM,
     "gpt": GPT,
+    "lstm": CharLSTM,
 }
 
 

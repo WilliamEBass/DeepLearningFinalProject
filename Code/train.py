@@ -127,6 +127,9 @@ def main() -> None:
                 print(f"step {step:>6} | batch loss {loss.item():.4f}")
 
     wall = time.time() - t0
+    if cfg["save_last"]:
+        torch.save({"model_state": model.state_dict(), "config": cfg, "chars": tokenizer.chars,
+                    "step": last_step}, run_dir / "last.pt")
 
     # The summary and samples describe the best checkpoint, not the final weights
     best_model, _ = load_checkpoint(run_dir / "best.pt", device)

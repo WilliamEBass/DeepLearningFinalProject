@@ -32,6 +32,7 @@ DEFAULTS: dict = {
     "eval_val_windows": None,
     "eval_batch_size": 64,
     "patience": None,
+    "save_last": False,
     "log_interval": 50,
 
     "sample_prompt": "\n",

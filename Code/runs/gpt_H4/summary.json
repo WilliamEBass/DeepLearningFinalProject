@@ -1,0 +1,14 @@
+{
+  "run_name": "gpt_H4",
+  "model": "gpt",
+  "params": 10770816,
+  "best_step": 2000,
+  "last_step": 2000,
+  "best_val_loss": 1.421810200558575,
+  "best_val_bpc": 2.0512385254311987,
+  "best_val_ppl": 4.144616240387156,
+  "train_loss_at_best": 1.0697066336870193,
+  "gap_at_best": 0.35210356687155575,
+  "wall_time_s": 210.2,
+  "device": "cuda"
+}

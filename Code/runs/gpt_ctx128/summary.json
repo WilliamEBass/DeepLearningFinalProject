@@ -1,0 +1,14 @@
+{
+  "run_name": "gpt_ctx128",
+  "model": "gpt",
+  "params": 10721664,
+  "best_step": 1750,
+  "last_step": 2000,
+  "best_val_loss": 1.4343694198398542,
+  "best_val_bpc": 2.0693576488057372,
+  "best_val_ppl": 4.196997630745485,
+  "train_loss_at_best": 1.0747125893831253,
+  "gap_at_best": 0.3596568304567289,
+  "wall_time_s": 166.5,
+  "device": "cuda"
+}

@@ -1,0 +1,14 @@
+{
+  "run_name": "gpt_drop0.3",
+  "model": "gpt",
+  "params": 10770816,
+  "best_step": 2000,
+  "last_step": 2000,
+  "best_val_loss": 1.422828897169312,
+  "best_val_bpc": 2.0527081939796794,
+  "best_val_ppl": 4.148840498157272,
+  "train_loss_at_best": 1.1469603180885315,
+  "gap_at_best": 0.27586857908078044,
+  "wall_time_s": 180.0,
+  "device": "cuda"
+}

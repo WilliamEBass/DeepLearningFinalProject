@@ -8,8 +8,8 @@ and compared with bigram and LSTM baselines.
 STATUS
   Phase 1  data, split, evaluator, training loop, bigram    done
   Phase 2  GPT model, model checks, top-k/top-p sampling    done
-  Phase 3  LSTM baseline
-  Phase 4  ablations and overfitting studies (val only)
+  Phase 3  LSTM baseline (same params, data, context)       done
+  Phase 4  ablations and overfitting studies (val only)     code ready
   Phase 5  test-set evaluation, long-range analysis, report
 
 
@@ -25,7 +25,9 @@ RUN (from the Code folder)
   python model_checks.py --config configs/gpt.json   model checks
   python train.py --config configs/bigram.json       val loss ~2.50
   python train.py --config configs/gpt.json          the main model
-  python analysis/plot_curves.py runs/bigram runs/gpt --out figures/curves.png
+  python train.py --config configs/lstm.json         LSTM baseline
+  python analysis/plot_curves.py runs/bigram runs/gpt runs/lstm \
+      --out figures/curves.png
 
   Change any setting without a new file:
     python train.py --config configs/gpt.json \
@@ -38,6 +40,27 @@ RUN (from the Code folder)
     python train.py --config configs/gpt.json --set run_name=gpt_nodrop \
         model_args.dropout=0.0 notes="does dropout matter?"
   Write what changed and what you learned in CHANGELOG.txt.
+
+
+PHASE 4: ABLATIONS AND OVERFITTING
+  python run_ablations.py --dry-run          list the runs without starting
+  python run_ablations.py                    all of them (~1 hour on laptop)
+  python run_ablations.py --groups depth heads     just some groups
+  python analysis/memorization.py runs/gpt_overfit/best.pt \
+      runs/gpt_overfit/last.pt runs/lstm/best.pt
+
+  Every GPT ablation is gpt_2k (2000 steps) with one change: depth 2/4,
+  heads 1/4, context 64/128, position sinusoidal/none, dropout 0/0.3, and a
+  second seed to show run-to-run noise. Context runs scale batch_size so
+  every run sees 16,384 characters per step. lstm_1k gives the LSTM a
+  schedule that ends near its own best step. gpt_overfit trains 5000 steps
+  and keeps last.pt so memorization can be compared before and after
+  overfitting. Finished runs are skipped, so the script can be stopped
+  and restarted. Figures go to figures/ablation_<group>.png.
+
+  memorization.py generates samples and measures the longest stretch of
+  each that appears word for word in the train text. Results go to
+  results/memorization.txt.
 
 
 DATA FLOW
@@ -70,6 +93,14 @@ GPT (models/gpt.py)
   pos_encoding: learned (default), sinusoidal, or none.
   10,770,816 parameters (10.67M without the learned position table).
   attention_maps(idx) returns weights of shape (layer, batch, head, T, T).
+
+
+LSTM (models/lstm.py)
+  2 LSTM layers of 880 units on a 384-wide character embedding, dropout 0.2.
+  10,740,785 parameters, within 0.3% of the GPT. Same split, 256-character
+  windows, batches, schedule and evaluation as the GPT. The hidden state
+  starts at zero for every window, so it sees no more text than the GPT does.
+  Runs in float32 (cuDNN LSTMs are unreliable under bf16).
 
 
 STYLE
