@@ -9,8 +9,9 @@ STATUS
   Phase 1  data, split, evaluator, training loop, bigram    done
   Phase 2  GPT model, model checks, top-k/top-p sampling    done
   Phase 3  LSTM baseline (same params, data, context)       done
-  Phase 4  ablations and overfitting studies (val only)     code ready
-  Phase 5  test-set evaluation, long-range analysis, report
+  Phase 4  ablations and overfitting studies (val only)     done
+  Phase 5  test-set evaluation, long-range analysis         code ready
+           report                                           not started
 
 
 SETUP
@@ -61,6 +62,22 @@ PHASE 4: ABLATIONS AND OVERFITTING
   memorization.py generates samples and measures the longest stretch of
   each that appears word for word in the train text. Results go to
   results/memorization.txt.
+
+
+PHASE 5: FINAL EVALUATION
+  python run_ablations.py --groups final     gpt_final + lstm_final
+  python evaluate.py --note "final evaluation"
+
+  evaluate.py is the only script that reads the test split. It picks the
+  lowest-validation-loss run of each model family (bigram, LSTM, GPT),
+  scores each once on test, and appends a line to results/test_eval_log.txt
+  every time it runs. It also writes:
+    results/final_table.txt        train / val / test loss, bpc, perplexity
+    figures/loss_by_position.png   loss at each position of the window
+    figures/context_truncation.png loss on the last 32 chars given k before
+    figures/attention.png          how far back each GPT head looks
+    results/sample_comparison.txt  matched prompts, temperature, seed
+    results/structure_stats.txt    speaker tags, line lengths vs real text
 
 
 DATA FLOW

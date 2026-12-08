@@ -1,0 +1,4 @@
+model    run                params  step   train     val    test    bpc    ppl
+bigram   bigram              4,225  1500  2.4523  2.4959  2.5135  3.626  12.35
+lstm     lstm_final     10,740,785  1250  1.0537  1.3908  1.6376  2.362   5.14
+gpt      gpt_final      10,770,816  2750  1.0664  1.4184  1.7449  2.517   5.72

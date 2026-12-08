@@ -1,0 +1,47 @@
+# lstm_final | best step 1250 | val loss 1.3908
+# prompt='\n' temperature=1.0 top_k=None top_p=None seed=0
+
+
+Pursued thee for mointable: by my high
+But lookers not e'er my proud queen's father!
+
+NORTHUMBERLAND:
+I will met heaven commend them now a pleasant.
+
+FRIAR LAURENCE:
+Beneading to marry lady!
+
+Citizens:
+Matter, come.
+
+POLIXENES:
+By some is like too, no more;
+Methinks, fain Serving marriage, sir, how many heart
+can talk'st and venture by the crowm?
+
+LEONTES:
+Woadst this world?
+
+AUTOLYCUS:
+I do beseech you, for--
+
+LEONTES:
+Your gratraces and your blushes' friends?
+
+MENENIUS:
+There is that fault have been,
+If being so be, I'll be the king, I'ld do
+What youth, Bolingbroke to admerit: you shall not
+centre you out before the worst a sport to saw
+Not candel like some debt; and so sprinkled on
+my doubts sade it; be placed; each manners so?
+
+HENRY BOLINGBROKE:
+His court, my wife, as 'twere a triem proIned
+By himself to the King, and my love demand.
+
+BRAKENBURY:
+It is. 'Tis strange as adversaries
+With makes an unclas'd bed, ob one, I safe,
+And that was little and thee thou too play:
+all the right

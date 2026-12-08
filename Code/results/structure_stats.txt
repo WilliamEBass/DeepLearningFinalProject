@@ -1,0 +1,8 @@
+3 samples x 2000 chars per model, temperature 1.0 (real text: first 6000 test chars).
+names_seen_in_train_%: share of speaker tags using a name from the train plays; n/a for the real
+test text because its plays have different characters.
+source              speaker_tags_per_1k_chars        names_seen_in_train_%      tags_after_blank_line_%             mean_line_length
+real test text                            5.8                          n/a                        100.0                         33.5
+bigram                                    4.3                          0.0                         15.4                         34.3
+lstm                                      7.7                         97.8                        100.0                         31.0
+gpt                                       7.8                         89.4                         89.4                         30.9

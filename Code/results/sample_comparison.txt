@@ -1,0 +1,203 @@
+===== bigram (bigram) | prompt '\n' | temperature 0.8, seed 0 =====
+
+Au ay IIn eall Clloimeans bind mechithisur alinen.
+n thef br wanth coninoure f t ste ithunghe You l thindim the shenofe conth t r therean oil atans f we in, w ave NGon thantll d tharid ld
+
+
+
+Whil se wn oft I'eeck y y mofowevende do he f beld t toowan, s t be ted lle, f he me hourou m merd RCisif ou meansol d ecaneld thithal felie bus theis, bllmis whey y mainanstharidewimy hil werteen.
+TI ple ds ot on coupow--
+S:
+ARDYesch le m; tr w on he beer al ady alf s ge greais l gre se go od thang ben thar thewele farel-pll ind,
+I a
+
+Thellst ith, yotr anct I tount f couthinomy it R:
+I'sime mpacheyoroord 
+
+===== lstm (lstm_final) | prompt '\n' | temperature 0.8, seed 0 =====
+
+As I have seen the imposition.
+
+DUCHESS OF YORK:
+The noble king shall strike for sterith, the blood
+To be my head and bury to the heart:
+A pleasant fearful sword, Northumberland,
+The duke and citizens and ludy of your.
+
+First Servingman:
+Why, then, we'll pray thee.
+
+PAULINA:
+Woe you do't.
+
+CORIOLANUS:
+Pray you,
+I talk of soul and be behind, but needs from you:
+But in my brother's leaves I plead to do.
+
+BALTHASAR:
+I do should go truly to thy country: lay,
+I give the close and go on the Norfolk's wife;
+God keep all the news to come, I come, read
+Whereof the country mother, to his brother
+Ere at 
+
+===== gpt (gpt_final) | prompt '\n' | temperature 0.8, seed 0 =====
+
+And you not like me much but you call them again.
+
+KING EDWARD IV:
+Ay, as I do know their graces not on him.
+
+QUEEN ELIZABETH:
+Marshal, madam; and I should swear this face.
+
+QUEEN ELIZABETH:
+Whiles I did thus, or I know;
+Therefore she shall not long again beheld.
+
+KING LEWIS XI:
+My lord, I say you are all to ended.
+
+QUEEN MARGARET:
+My lord, I will wear you in my vault;
+And I fear, poor bloody day too late.
+The house of Lancaster, and then your bloody alone.
+
+KING EDWARD IV:
+And I have stay'd him then, he is a place.
+
+KING EDWARD IV:
+To-morrow; the Earl of Buckingham;
+And to him by this England
+
+===== bigram (bigram) | prompt 'ROMEO:\n' | temperature 0.8, seed 0 =====
+ROMEO:
+Au ay IIn eall Clloimeans bind mechithisur alinen.
+n thef br wanth coninoure f t ste ithunghe You l thindim the shenofe conth t r therean oil atans f we in, w ave NGon thantll d tharid ld
+
+
+
+Whil se wn oft I'eeck y y mofowevende do he f beld t toowan, s t be ted lle, f he me hourou m merd RCisif ou meansol d ecaneld thithal felie bus theis, bllmis whey y mainanstharidewimy hil werteen.
+TI ple ds ot on coupow--
+S:
+ARDYesch le m; tr w on he beer al ady alf s ge greais l gre se go od thang ben thar thewele farel-pll ind,
+I a
+
+Thellst ith, yotr anct I tount f couthinomy it R:
+I'sime mpacheyoroord 
+
+===== lstm (lstm_final) | prompt 'ROMEO:\n' | temperature 0.8, seed 0 =====
+ROMEO:
+Ay, as I hear, and in his birthres it doubtle well;
+And for my house to repent the skils,
+The brands of him the shall be common rather
+Than see and fear it, what deckless his brother
+Which we contended of thee. Thy father,
+Because they will not long again but ever.
+
+PARIS:
+Prove you do't.
+
+CORIOLANUS:
+Pray you,
+I talk of soul and be behind, but needs from you:
+But in my brother's leaves I plead to do.
+
+BALTHASAR:
+I do should go truly to thy country: lay,
+I give the close and go on the Norfolk's wife;
+God keep all the news to come, I come, read
+Whereof the country mother, to his brother
+Ere at 
+
+===== gpt (gpt_final) | prompt 'ROMEO:\n' | temperature 0.8, seed 0 =====
+ROMEO:
+Ay, and then 'twere much but we have heard it well.
+No, for 'tis duck in the foul deeds.
+
+MERCUTIO:
+This is the sheat but strange that must be, and in
+very great death that lies upon him was to: but he was come
+to flatterers his dooms.
+
+ROMEO:
+Alone; he is a perfect, fair men of the death.
+
+ROMEO:
+The next day me to the earth of me;
+His is coming is behind in my vain
+To breathed with him? O, behold him out of him!
+Shall I leave thee on him: 'tis not a less good,
+My master is gone; thank your honour, all fairly.
+
+ROMEO:
+If thou dost thou hadst not been to my street,
+This after heavy children I 
+
+===== bigram (bigram) | prompt 'First Citizen:\n' | temperature 0.8, seed 0 =====
+First Citizen:
+Au ay IIn eall Clloimeans bind mechithisur alinen.
+n thef br wanth coninoure f t ste ithunghe You l thindim the shenofe conth t r therean oil atans f we in, w ave NGon thantll d tharid ld
+
+
+
+Whil se wn oft I'eeck y y mofowevende do he f beld t toowan, s t be ted lle, f he me hourou m merd RCisif ou meansol d ecaneld thithal felie bus theis, bllmis whey y mainanstharidewimy hil werteen.
+TI ple ds ot on coupow--
+S:
+ARDYesch le m; tr w on he beer al ady alf s ge greais l gre se go od thang ben thar thewele farel-pll ind,
+I a
+
+Thellst ith, yotr anct I tount f couthinomy it R:
+I'sime mpacheyoroord 
+
+===== lstm (lstm_final) | prompt 'First Citizen:\n' | temperature 0.8, seed 0 =====
+First Citizen:
+Ay, as I hear, and in his birthres it doubtle well;
+And for my house to repent the skils,
+The brands of him the shall be common rather
+Than see and fear it, what deckless his brother
+Which we contended of thee. Thy father,
+Because they will not long again but ever.
+
+PARIS:
+Prove you do't.
+
+CORIOLANUS:
+Pray you,
+I talk of soul and be behind, but needs from you:
+But in my brother's leaves I plead to do.
+
+BALTHASAR:
+I do should go truly to thy country: lay,
+I give the close and go on the Norfolk's wife;
+God keep all the news to come, I come, read
+Whereof the country mother, to his brother
+Ere at 
+
+===== gpt (gpt_final) | prompt 'First Citizen:\n' | temperature 0.8, seed 0 =====
+First Citizen:
+Ay, and then he that knows the means have begin.
+The noble king that time but his death.
+
+Second Citizen:
+'Tis the noble common ran on me to the hollow:
+And what death is but the market-butt
+Which even so lodge with wrongs cannot stop.
+
+COMINIUS:
+I was no better breath and endown your husband,
+And he cannot cell him buried him in the corse,
+And never you may accuse it with him?
+
+MENENIUS:
+He cannot be confirmed to the scratch.
+
+CORIOLANUS:
+I'll find thee: but go with thee and thought
+That have been would presently be, I am gone:
+Mark you, away.
+
+BRUTUS:
+Well, but my life:
+I'll live your tongue

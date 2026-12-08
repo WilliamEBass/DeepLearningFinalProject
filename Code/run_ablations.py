@@ -37,10 +37,18 @@ GROUPS = {
     "noise": [
         ("gpt_2k_seed2", ["seed=2"], "same as gpt_2k, different seed: how big is run-to-run noise?"),
     ],
+    "final": [
+        ("gpt_final", ["model_args.n_head=4", "model_args.dropout=0.3", "max_iters=3000"],
+         "Phase 4 winners combined: 4 heads, dropout 0.3, 3000 steps (drop0.3 was still improving)"),
+    ],
 }
 LSTM_RUNS = [
     ("lstm_1k", ["--config", "configs/lstm.json", "--set", "max_iters=1000"],
      "LSTM ends near its own best step, like gpt_2k did for the GPT"),
+]
+LSTM_FINAL = [
+    ("lstm_final", ["--config", "configs/lstm.json", "--set", "max_iters=1500", "model_args.dropout=0.3"],
+     "same tuning effort as gpt_final: dropout 0.3, schedule a bit past lstm_1k's best step"),
 ]
 OVERFIT_RUNS = [
     ("gpt_overfit", ["--config", "configs/gpt.json", "--set", "save_last=true"],
@@ -54,6 +62,8 @@ FIGURES = {
     "dropout": (["gpt_drop0", "gpt_2k", "gpt_drop0.3"], ["dropout 0", "dropout 0.2", "dropout 0.3"]),
     "noise": (["gpt_2k", "gpt_2k_seed2"], ["seed 1337", "seed 2"]),
     "gpt_vs_lstm": (["gpt_2k", "lstm_1k"], ["GPT (2000 steps)", "LSTM (1000 steps)"]),
+    "final": (["gpt_2k", "gpt_final", "lstm_1k", "lstm_final"],
+              ["GPT 2k", "GPT final", "LSTM 1k", "LSTM final"]),
 }
 
 
@@ -64,7 +74,9 @@ def planned_runs(groups: list[str]) -> list[tuple[str, list[str], str]]:
             runs += LSTM_RUNS
         elif g == "overfit":
             runs += OVERFIT_RUNS
-        else:
+        elif g == "final":
+            runs += [(name, GPT_BASE + sets, notes) for name, sets, notes in GROUPS["final"]] + LSTM_FINAL
+        elif g != "final":
             runs += [(name, GPT_BASE + sets, notes) for name, sets, notes in GROUPS[g]]
     return runs
 

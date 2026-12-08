@@ -1,0 +1,4 @@
+model,run,params,best_step,train_loss,val_loss,test_loss,test_bpc,test_ppl
+bigram,bigram,4225,1500,2.4523,2.4959,2.5135,3.6262,12.348
+lstm,lstm_final,10740785,1250,1.0537,1.3908,1.6376,2.3625,5.143
+gpt,gpt_final,10770816,2750,1.0664,1.4184,1.7449,2.5173,5.725

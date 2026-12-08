@@ -76,3 +76,37 @@ something.
     measures how much generated text is copied from the train text.
   - Tested only on CPU with tiny settings (4 steps per run).
 
+2026-12-07  Phase 4 results (all GPT runs are gpt_2k with one change)
+  - Noise: seed 2 gives 1.4252 vs 1.4256. Run-to-run noise is ~0.0005, so
+    differences bigger than ~0.005 are probably real (one seed pair only).
+  - Depth: 2 layers 1.4790, 4 layers 1.4231, 6 layers 1.4256. 4 = 6.
+  - Heads: 1 head 1.4316, 4 heads 1.4218, 6 heads 1.4256. Small effect.
+  - Context: 64 chars 1.4554, 128 chars 1.4344, 256 chars 1.4256. Longer
+    context keeps helping.
+  - Position: learned 1.4256, sinusoidal 1.4935, none 1.5484. Sinusoidal
+    is much worse than expected. Guess: its values are +-1 while token
+    embeddings start at std 0.02, so position swamps character identity at
+    the start (the original Transformer scales embeddings by sqrt(d)). Not
+    tested.
+  - Dropout: 0 -> 1.5057 (best at step 750, then overfits), 0.3 -> 1.4228
+    and still improving at step 2000, gap 0.28 vs 0.36. Dropout matters most.
+  - lstm_1k: 1.3959 at step 1000. Best model so far, ahead of every GPT
+    variant by ~0.026, way above the noise level.
+  - Memorization: 0% of sampled text copied in 50+ char spans, even from the
+    overfit GPT at step 5000 (train loss 0.50). Longest copied spans 23-31
+    chars; median match 7.4 (best) vs 8.6 (overfit). Overfitting shows up as
+    overconfident val predictions, not as copying.
+
+2026-12-07  Phase 5 setup
+  - Final tuning round so both models get the same effort: gpt_final
+    (4 heads, dropout 0.3, 3000 steps) and lstm_final (dropout 0.3, 1500
+    steps).
+  - evaluate.py: picks the final run of each family by val loss, scores it
+    on test once, logs every test evaluation, and runs the long-range
+    analyses (loss by position, context truncation, attention distance),
+    matched-prompt samples and structure stats.
+  - Found while testing: the test plays (Taming of the Shrew, Tempest) have
+    different characters from the train plays (4 of 944 speaker tags
+    match), so "names seen in train" only applies to generated text.
+  - Tested on CPU with tiny models only.
+

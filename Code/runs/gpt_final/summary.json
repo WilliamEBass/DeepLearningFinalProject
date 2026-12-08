@@ -1,0 +1,14 @@
+{
+  "run_name": "gpt_final",
+  "model": "gpt",
+  "params": 10770816,
+  "best_step": 2750,
+  "last_step": 3000,
+  "best_val_loss": 1.4184109930409088,
+  "best_val_bpc": 2.046334505602509,
+  "best_val_ppl": 4.1305517473127615,
+  "train_loss_at_best": 1.0663739666342735,
+  "gap_at_best": 0.35203702640663526,
+  "wall_time_s": 373.0,
+  "device": "cuda"
+}
